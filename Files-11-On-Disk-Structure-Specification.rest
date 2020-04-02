@@ -121,7 +121,7 @@ logical block is an array of 512 8-bit bytes.  The logical blocks in a
 volume  are  consecutively  numbered  from  0 to n-1, where the volume
 contains n logical blocks.  The number assigned to a logical block  is
 called  its  *logical*  *block*  *number*,  or  *LBN*.  Files-11 is capable of
-describing volumes up to 2<sup>32</sup> blocks in size.  In practice, a  volume
+describing volumes up to 2\ :sup:`32` blocks in size.  In practice, a  volume
 should be at least 100 blocks in size to be useful.
 
 The logical blocks of a volume  must  be  randomly  addressable.   The
@@ -1096,7 +1096,7 @@ field.  Observe that j, k, and n+1 must always be integer multiples of
 v, the volume cluster factor.
 
 If the LBN field of a  retrieval  pointer  contains  all  ones  (i.e.,
-points  to  block  2<sup>22</sup>-1  or  2<sup>32</sup>-1),  then that retrieval pointer
+points  to  block  2\ :sup:`22`\ -1  or  2\ :sup:`32`\ -1),  then that retrieval pointer
 represents an unallocated portion of a sparse file.  The  count  field
 describes  the  number  of  unallocated  virtual  blocks in the normal
 manner.
@@ -1161,7 +1161,7 @@ FM2$V_RVN        Set if the allocation was to be located  on
 
 Retrieval pointer format 1 provides an 8 bit count field and
 a 22 bit LBN field.  It is therefore capable of representing
-a group of up to 256 blocks on a volume up to  2<sup>22</sup>  blocks
+a group of up to 256 blocks on a volume up to  2\ :sup:`22`  blocks
 in size.
 
 
@@ -1183,7 +1183,7 @@ in size.
 
 Retrieval pointer format 2 provides a 14 bit count field and
 a  32  bit LBN field.  It is capable of representing a group
-of up to 16384 blocks on a volume  up  to  2<sup>32</sup>  blocks  in
+of up to 16384 blocks on a volume  up  to  2\ :sup:`32`  blocks  in
 size.
 
 
@@ -1207,7 +1207,7 @@ size.
 
 Retrieval pointer format 3 provides a 30 bit count field and
 a  32 bit LBN field.  It is capable of describing a group of
-up to 2<sup>30</sup> blocks on a volume up to 2<sup>32</sup> blocks in size.
+up to 2\ :sup:`30` blocks on a volume up to 2\ :sup:`32` blocks in size.
 
 
 
@@ -2222,7 +2222,7 @@ is greater than or equal to 65536, however,  then  the  high
 byte  of the third word of File ID's is the high byte of the
 file number, and the volume set may consist  of  up  to  255
 volumes.   Under  no circumstances may the maximum number of
-files be greater than 2<sup>24</sup>-1.
+files be greater than 2\ :sup:`24`\ -1.
 
 
 
@@ -3200,81 +3200,85 @@ This byte identifies the file organization and record format
 of the file.  It is devided into two four bit subfields:
 
 FAT$V_RTYPE - 4 Bits             Record Format
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..............................................
 
 This field identifies the format of the records in the file.
 It may contain one of the following values:
 
-          FAT$C_UNDEFINED  Undefined record format.  Record structure,
-                           if  any,  is  supplied  by  the application
-                           processing  the  file  by  specifying   the
-                           number  of bytes to be read or written with
-                           each record operation.
-
-          FAT$C_FIXED      Fixed length records.  All records are  the
-                           same  length, and stored with no additional
-                           intervening record control information.
-
-          FAT$C_VARIABLE   Variable  length  records.    Records   are
-                           variable  in  length  from 1 to 32767 bytes
-                           and are stored with a  16  bit  byte  count
-                           preceding each record.
-
-          FAT$C_VFC        Sequenced variable length records.  Records
-                           are variable in length, and are stored with
-                           a 16 bit byte  count,  plus  a  fixed  size
-                           control  area,  preceding each record.  The
-                           control  area  is  treated  as  an   entity
-                           separate from the record.
-
-          FAT$C_STREAM     General stream format.  Records are assumed
-                           to  consist  of  ASCII  characters, and are
-                           packed into the file's virtual blocks  with
-                           no  additional  record control information.
-                           The common line delimiter characters  (line
-                           feed,  form  feed,  vertical  tab, carriage
-                           return, and escape) are treated  as  record
-                           separators.
-
-          FAT$C_STREAMLF   Line  feed  stream  format.   Records   are
-                           assumed to consist of ASCII characters, and
-                           are packed into the file's  virtual  blocks
-                           with    no    additional   record   control
-                           information.   Line  feed  characters   are
-                           treated as record separators.
-
-          FAT$C_STREAMCR   Carriage return stream format.  Records are
-                           assumed to consist of ASCII characters, and
-                           are packed into the file's  virtual  blocks
-                           with    no    additional   record   control
-                           information.   Carriage  return  characters
-                           are treated as record separators.
+===============  ===========================================
+FAT$C_UNDEFINED  Undefined record format.  Record structure,
+		 if  any,  is  supplied  by  the application
+		 processing  the  file  by  specifying   the
+		 number  of bytes to be read or written with
+		 each record operation.
+---------------  -------------------------------------------
+FAT$C_FIXED      Fixed length records.  All records are  the
+		 same  length, and stored with no additional
+		 intervening record control information.
+---------------  -------------------------------------------
+FAT$C_VARIABLE   Variable  length  records.    Records   are
+		 variable  in  length  from 1 to 32767 bytes
+		 and are stored with a  16  bit  byte  count
+		 preceding each record.
+---------------  -------------------------------------------
+FAT$C_VFC        Sequenced variable length records.  Records
+		 are variable in length, and are stored with
+		 a 16 bit byte  count,  plus  a  fixed  size
+		 control  area,  preceding each record.  The
+		 control  area  is  treated  as  an   entity
+		 separate from the record.
+---------------  -------------------------------------------
+FAT$C_STREAM     General stream format.  Records are assumed
+		 to  consist  of  ASCII  characters, and are
+		 packed into the file's virtual blocks  with
+		 no  additional  record control information.
+		 The common line delimiter characters  (line
+		 feed,  form  feed,  vertical  tab, carriage
+		 return, and escape) are treated  as  record
+		 separators.
+---------------  -------------------------------------------
+FAT$C_STREAMLF   Line  feed  stream  format.   Records   are
+		 assumed to consist of ASCII characters, and
+		 are packed into the file's  virtual  blocks
+		 with    no    additional   record   control
+		 information.   Line  feed  characters   are
+		 treated as record separators.
+---------------  -------------------------------------------
+FAT$C_STREAMCR   Carriage return stream format.  Records are
+		 assumed to consist of ASCII characters, and
+		 are packed into the file's  virtual  blocks
+		 with    no    additional   record   control
+		 information.   Carriage  return  characters
+		 are treated as record separators.
+===============  ===========================================
 
 
 FAT$V_FILEORG - 4 Bits File Organization
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+........................................
 
 This field specifies the overall organization of  the  file.
 It contains one of the following values:
 
-          FAT$C_SEQUENTIAL Sequential  file.   This  is   the   format
-                           covered    in    this    section   of   the
-                           specification.
-
-          FAT$C_RELATIVE   Relative file.   This  file  format  allows
-                           access  by  relative  record  number (e.g.,
-                           Fortran direct access  and  Cobol  relative
-                           file).
-
-          FAT$C_INDEXED    Indexed  file.   This  file  format  allows
-                           access  by  one  of  several indices (e.g.,
-                           Cobol indexed access).
-
-          FAT$C_DIRECT     Direct (hashed)  file.   This  file  format
-                           allows  direct access to records by hashing
-                           of a record key.   [Direct  files  are  not
-                           currently  supported by any implementations
-                           of Files-11.]
+================  ===========================================
+FAT$C_SEQUENTIAL  Sequential  file.   This  is   the   format
+		  covered    in    this    section   of   the
+		  specification.
+----------------  -------------------------------------------
+FAT$C_RELATIVE    Relative file.   This  file  format  allows
+		  access  by  relative  record  number (e.g.,
+		  Fortran direct access  and  Cobol  relative
+		  file).
+----------------  -------------------------------------------
+FAT$C_INDEXED     Indexed  file.   This  file  format  allows
+		  access  by  one  of  several indices (e.g.,
+		  Cobol indexed access).
+----------------  -------------------------------------------
+FAT$C_DIRECT      Direct (hashed)  file.   This  file  format
+		  allows  direct access to records by hashing
+		  of a record key.   [Direct  files  are  not
+		  currently  supported by any implementations
+		  of Files-11.]
+================  ===========================================
 
 
 
@@ -3286,43 +3290,45 @@ This byte contains record attribute bits  that  control  the
 handling  of  records under various contexts.  The following
 flag bits are defined:
 
-          FAT$V_FORTRANCC  Use Fortran carriage control if  set.   The
-                           first   byte   of  each  record  is  to  be
-                           interpreted as a standard Fortran  carriage
-                           control character when the record is copied
-                           to a carriage control device.
+===============  ===========================================
+FAT$V_FORTRANCC  Use Fortran carriage control if  set.   The
+		 first   byte   of  each  record  is  to  be
+		 interpreted as a standard Fortran  carriage
+		 control character when the record is copied
+		 to a carriage control device.
+---------------  -------------------------------------------
+FAT$V_IMPLIEDCC  Use implied carriage control if set.   When
+		 the  file  is  copied to a carriage control
+		 device, each record is to be preceded by  a
+		 line   feed  and  followed  by  a  carriage
+		 return.  Note that the FAT$V_FORTRANCC  and
+		 FAT$V_IMPLIEDCC     bits    are    mutually
+		 exclusive.
+---------------  -------------------------------------------
+FAT$V_PRINTCC    Use print  file  carriage  control.   Legal
+		 only  if  the  record type is FAT$C_VFC and
+		 the    size    of    the    control    area
+		 (FAT$B_VFCSIZE)  is  two.   The leading two
+		 byte  field  of  each  record  is  used  as
+		 carriage  control  instead of as a sequence
+		 number.  The first  and  second  bytes  are
+		 used   as  leading  and  trailing  carriage
+		 formatting,       respectively.         The
+		 interpretation   of  the  carriage  control
+		 bytes is described below in section 6.3.3.
 
-          FAT$V_IMPLIEDCC  Use implied carriage control if set.   When
-                           the  file  is  copied to a carriage control
-                           device, each record is to be preceded by  a
-                           line   feed  and  followed  by  a  carriage
-                           return.  Note that the FAT$V_FORTRANCC  and
-                           FAT$V_IMPLIEDCC     bits    are    mutually
-                           exclusive.
-
-          FAT$V_PRINTCC    Use print  file  carriage  control.   Legal
-                           only  if  the  record type is FAT$C_VFC and
-                           the    size    of    the    control    area
-                           (FAT$B_VFCSIZE)  is  two.   The leading two
-                           byte  field  of  each  record  is  used  as
-                           carriage  control  instead of as a sequence
-                           number.  The first  and  second  bytes  are
-                           used   as  leading  and  trailing  carriage
-                           formatting,       respectively.         The
-                           interpretation   of  the  carriage  control
-                           bytes is described below in section 6.3.3.
-
-                           If none of the  above  attributes  is  set,
-                           then  the file has no carriage control, and
-                           no additional formatting data is  added  to
-                           the record contents when the file is copied
-                           to a carriage control device.
-
-          FAT$V_NOSPAN     Records do not cross  block  boundaries  if
-                           set.   Generally,  there will be dead space
-                           at the end  of  each  block;  how  this  is
-                           handled  is explained in the description of
-                           record formats in section 6.3.
+		 If none of the  above  attributes  is  set,
+		 then  the file has no carriage control, and
+		 no additional formatting data is  added  to
+		 the record contents when the file is copied
+		 to a carriage control device.
+---------------  -------------------------------------------
+FAT$V_NOSPAN     Records do not cross  block  boundaries  if
+		 set.   Generally,  there will be dead space
+		 at the end  of  each  block;  how  this  is
+		 handled  is explained in the description of
+		 record formats in section 6.3.
+===============  ===========================================
 
 
 
@@ -3526,17 +3532,19 @@ packed  end  to  end  with  no additional control information.  If the
 record length is odd, each record is padded with a single  null.   For
 direct access, the address of a record is computed as follows:
 
-Let:      n = record number
-          k = record size (in bytes)
-          m = byte address of record in file
-          q = number of records per block
-          j = VBN containing the start of the record
-          i = byte offset within VBN j
+========  ==================================================
+Let:      | n = record number
+          | k = record size (in bytes)
+          | m = byte address of record in file
+          | q = number of records per block
+          | j = VBN containing the start of the record
+          | i = byte offset within VBN j
 
-Then      h = ((k+1)/2)×2 (rounded up record length)
-          m = (n-1)×h
-          j = m/512+1 (truncated)
-          i = m mod 512
+Then      | h = ((k+1)/2)×2 (rounded up record length)
+          | m = (n-1)×h
+          | j = m/512+1 (truncated)
+          | i = m mod 512
+========  ==================================================
 
 Note that m is potentially as large as 41 bits (unsigned).
 
@@ -3545,10 +3553,12 @@ The previous discussion assumes that records  cross  block  boundaries
 boundaries, they are limited to 512 bytes, and the following equations
 apply (the variables are defined as above):
 
-          h = ((k+1)/2)×2 (rounded up record length)
-          q = 512/h (truncated)
-          j = (n-1)/q+1 (truncated)
-          i = ((n-1) mod q)×h
+========  ==================================================
+..        | h = ((k+1)/2)×2 (rounded up record length)
+          | q = 512/h (truncated)
+          | j = (n-1)/q+1 (truncated)
+          | i = ((n-1) mod q)×h
+========  ==================================================
 
 
 
@@ -3596,19 +3606,23 @@ unit record device.
 
 The format of each byte is as follows:
 
+==========  ===========  =============================================
 Bit 7       Bits 6-0     Meaning
-
+==========  ===========  =============================================
 0           0            No carriage control
 0           count(1-127) "count" new lines (CR/LF)
+==========  ===========  =============================================
 
+==========  ===========  ==============  =============================
 Bit 7       Bit 6  Bit 5  Bits 4-0       Meaning
-
+==========  ===========  ==============  =============================
 1           0      0      ASCII C0 set   ASCII char to
                                          output (CR,FF etc.)
 1           0      1      ASCII C1 set   ASCII char (8 bit code)
                                          to output
 1           1      0      code (0-63)    Device specific code
 1           1      1      -              Reserved
+==========  ===========  ==============  =============================
 
 
 
