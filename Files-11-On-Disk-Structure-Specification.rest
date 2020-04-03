@@ -2284,25 +2284,25 @@ Otherwise, this word contains zero.
 This word contains bits  which  provide  additional  control
 over access to the volume.  The following bits are defined:
 
-================  ===========================================
-HM2$V_READCHECK   Set if the volume is to  be  read  checked.
-                  All  block  reads done on this volume, both
-                  for data and for file  structure,  will  be
-                  performed   with   a   read,   read-compare
-                  sequence to insure data integrity.
+=================  ===========================================
+HM2$V_READCHECK    Set if the volume is to  be  read  checked.
+                   All  block  reads done on this volume, both
+                   for data and for file  structure,  will  be
+                   performed   with   a   read,   read-compare
+                   sequence to insure data integrity.
 
-HM2$V_WRITCHECK   Set if the volume is to be  write  checked.
-                  All  block writes done on this volume, both
-                  for data and for file  structure,  will  be
-                  performed   with   a   write,  read-compare
-                  sequence to insure data integrity.
+HM2$V_WRITCHECK    Set if the volume is to be  write  checked.
+                   All  block writes done on this volume, both
+                   for data and for file  structure,  will  be
+                   performed   with   a   write,  read-compare
+                   sequence to insure data integrity.
 
-HM2$V_ERASE       Set if all files on the volume  are  to  be
-                  erased when they are deleted.
+HM2$V_ERASE        Set if all files on the volume  are  to  be
+                   erased when they are deleted.
 
-HM2$V_NOHIGHWATER Set if highwater mark enforcement is to be
-                  disabled on the volume.
-================  ===========================================
+HM2$V_NOHIGHWATER  Set if highwater mark enforcement is to be
+                   disabled on the volume.
+=================  ===========================================
 
 
 5.1.9.18  HM2$L_VOLOWNER - 4 Bytes      Volume Owner UIC
